@@ -124,3 +124,62 @@ function permutations(string) {
   permute(string.split(''));
   return Array.from(result);
 }
+
+function lastDigit(a, b) {
+  if (b === 0n) return 1n;
+
+  const baseLast = Number(a % 10n);
+
+  if (baseLast === 0) return 0n;
+
+  const cycles = {
+    1: [1],
+    2: [2, 4, 8, 6],
+    3: [3, 9, 7, 1],
+    4: [4, 6],
+    5: [5],
+    6: [6],
+    7: [7, 9, 3, 1],
+    8: [8, 4, 2, 6],
+    9: [9, 1]
+  };
+
+  const cycle = cycles[baseLast];
+  const len = cycle.length;
+
+  // Hitung b mod panjang siklus
+  const mod = Number(b % BigInt(len));
+  const index = mod === 0 ? len - 1 : mod - 1;
+
+  return BigInt(cycle[index]);
+}
+
+function nextBigger(n) {
+  const digits = n.toString().split('').map(Number);
+
+  let i = digits.length - 2;
+  while (i >= 0 && digits[i] >= digits[i + 1]) i--;
+
+  if (i === -1) return -1;
+
+  let j = digits.length - 1;
+  while (digits[j] <= digits[i]) j--;
+
+  [digits[i], digits[j]] = [digits[j], digits[i]];
+
+  const result = parseInt(
+    digits.slice(0, i + 1).concat(digits.slice(i + 1).reverse()).join('')
+  );
+
+  return result > n ? result : -1;
+}
+// console.log("next : ",  nextBigger(2391));
+
+// console.log(nextBigger(12) == 21)
+// console.log(nextBigger(513) == 531)
+// console.log(nextBigger(2017) === 2071)
+// console.log(nextBigger(414) === 441)
+// console.log(nextBigger(144) == 414)
+
+// console.log(nextBigger(555183127804));
+// console.log(nextBigger(880952897));
