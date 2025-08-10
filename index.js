@@ -183,3 +183,23 @@ function nextBigger(n) {
 
 // console.log(nextBigger(555183127804));
 // console.log(nextBigger(880952897));
+
+function solution(input, markers) {
+  // Pisahkan input menjadi baris-baris
+  return input.split('\n')
+    .map(line => {
+      // Cari posisi pertama dari salah satu marker
+      let end = line.length;
+      for (let marker of markers) {
+        const index = line.indexOf(marker);
+        if (index !== -1 && index < end) {
+          end = index; // ambil posisi marker paling awal
+        }
+      }
+      // Ambil bagian sebelum marker, lalu trim whitespace di akhir
+      return line.slice(0, end).trimEnd();
+    })
+    .join('\n'); // Gabungkan kembali menjadi string
+}
+
+// console.log(solution(/));
