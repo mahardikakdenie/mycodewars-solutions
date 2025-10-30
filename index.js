@@ -202,4 +202,61 @@ function solution(input, markers) {
     .join('\n'); // Gabungkan kembali menjadi string
 }
 
-// console.log(solution(/));
+
+// numbers.forEach((number) => {
+  //   if (number % 2 == 0) {
+    //     return;
+    //   }
+    
+    //   // console.log('Number : ', number); // 1,3,5
+  // });
+  
+
+  const func = () => {
+    // Data jumlah "Ya" untuk setiap pertanyaan (q1 sampai q16)
+// Berdasarkan urutan a sampai p
+const dataYa = [
+  105, // a  → q1
+  108, // b  → q2
+  97,  // c  → q3
+  103, // d  → q4
+  104, // e  → q5
+  101, // f  → q6
+  104, // g  → q7
+  105, // h  → q8
+  104, // i  → q9
+  48,  // j  → q10
+  53,  // k  → q11
+  97,  // l  → q12
+  101, // m  → q13
+  107, // n  → q14
+  102, // o  → q15
+  85   // p  → q16
+];
+
+// Total responden
+const totalResponden = 109;
+
+// Generate object q1, q2, ..., q16
+const hasil = {};
+
+for (let i = 0; i < dataYa.length; i++) {
+  const yaCount = dataYa[i];
+  const tidakCount = totalResponden - yaCount;
+  
+  // Buat array: [1,1,...,1, 0,0,...,0]
+  hasil[`q${i + 1}`] = [
+    ...Array(yaCount).fill(1),      // 1 sebanyak "Ya"
+    ...Array(tidakCount).fill(0)     // 0 sebanyak "Tidak"
+  ];
+}
+
+// Tampilkan hasil
+console.log(JSON.stringify(hasil, null, 2));
+
+// Jika ingin langsung simpan ke variabel:
+// const dataJawaban = hasil;
+  };
+
+  func();
+  
